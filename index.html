@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clan LIKTORES - Clash Royale</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #050611;
+      --bg-card: rgba(14, 16, 34, 0.92);
+      --accent-gold: #ffcc33;
+      --accent-gold-soft: #ffd966;
+      --accent-red: #ff4959;
+      --accent-blue: #1ea7ff;
+      --text-main: #f5f5f7;
+      --text-muted: #b3b8d1;
+      --border-strong: rgba(255, 255, 255, 0.1);
+      --shadow-strong: 0 20px 40px rgba(0, 0, 0, 0.55);
+      --radius-lg: 22px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top, #1a2244 0, transparent 55%),
+        radial-gradient(circle at bottom, #2b151f 0, transparent 55%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* NAVBAR */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 6, 17, 0.95),
+        rgba(5, 6, 17, 0.9),
+        transparent
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1.25rem;
+    }
+
+    .nav-left { display:flex; align-items:center; gap:0.6rem; }
+
+    .nav-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 0 15px rgba(255, 204, 51, 0.55);
+      background: #111;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .nav-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-title {
+      font-family: "Bangers", system-ui;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold-soft);
+      text-shadow: 0 2px 0 #000;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--text-muted);
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-red));
+      transition: width 0.25s ease-out;
+    }
+
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+
+    .nav-badge {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+      background: rgba(9, 16, 42, 0.8);
+    }
+
+    /* LAYOUT */
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem 3rem;
+    }
+
+    section { margin-top: 3rem; }
+
+    .grid { display: grid; gap: 1.75rem; }
+
+    @media (min-width: 900px) {
+      .hero-layout {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+      }
+    }
+
+    /* HERO */
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(255, 204, 51, 0.06), transparent 60%),
+                  radial-gradient(circle at bottom right, rgba(30, 167, 255, 0.06), transparent 60%),
+                  var(--bg-card);
+      border-radius: 28px;
+      padding: 1.9rem 1.8rem 1.6rem;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-chip-row {
+      display:flex;
+      gap:0.5rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-chip {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.35);
+      color: var(--accent-gold-soft);
+    }
+
+    .hero-chip--blue { color: var(--accent-blue); }
+
+    .hero-title {
+      font-family: "Bangers", system-ui;
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 4px 0 #000;
+    }
+
+    .hero-title span { color: var(--accent-gold); }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    .hero-highlight { font-weight: 600; color: var(--accent-gold-soft); }
+
+    .hero-cta-row {
+      display:flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin: 1.5rem 0 1.1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.12s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-red));
+      color: #15100a;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(11, 14, 32, 0.7);
+      color: var(--accent-blue);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-blue);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+
+    .hero-meta {
+      display:flex;
+      flex-wrap:wrap;
+      gap:1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .hero-meta-item { display:flex; align-items:center; gap:0.4rem; }
+
+    .hero-meta-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-gold), #ff7b32);
+      box-shadow: 0 0 10px rgba(255,204,51,0.7);
+    }
+
+    /* HERO LOGO PANEL */
+
+    .hero-logo-card {
+      background: radial-gradient(circle at top, rgba(255, 204, 51, 0.18), transparent 55%),
+                  radial-gradient(circle at bottom, rgba(255, 73, 89, 0.16), transparent 60%),
+                  #090712;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 204, 51, 0.35);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7);
+      padding: 1.7rem 1.5rem 1.3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-logo-glow {
+      position:absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 30% 0%, rgba(255,255,255,0.06) 0, transparent 60%),
+        radial-gradient(circle at 80% 100%, rgba(255,255,255,0.04) 0, transparent 55%);
+      opacity: 0.8;
+      pointer-events:none;
+    }
+
+    .hero-logo-wrapper { position:relative; z-index:2; }
+
+    .hero-logo-wrapper img {
+      width: 80%;
+      max-width: 260px;
+      height: auto;
+      filter: drop-shadow(0 16px 30px rgba(0,0,0,0.8));
+    }
+
+    .hero-logo-caption {
+      margin-top: 0.9rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.78);
+    }
+
+    /* SECCIONES GENERALES */
+
+    .section-title {
+      font-family: "Bangers", system-ui;
+      font-size: 1.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.3rem;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.5);
+    }
+
+    .tag-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.4rem;
+      margin-top:0.6rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.15);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .tag--gold {
+      color: var(--accent-gold-soft);
+      border-color: rgba(255,204,51,0.6);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .rules-list li { display:flex; gap: 0.55rem; }
+
+    .rules-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-red));
+      font-size: 0.7rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#15100a;
+      font-weight:700;
+      flex-shrink:0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.55);
+    }
+
+    .achievement-grid {
+      display:grid;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 700px) {
+      .achievement-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+      }
+    }
+
+    .achievement {
+      background: radial-gradient(circle at top, rgba(255,204,51,0.08), transparent 60%),
+                  rgba(7,10,26,0.95);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 0.9rem 0.8rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .achievement-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold-soft);
+      margin-bottom: 0.15rem;
+    }
+
+    .achievement-value { font-size: 1.25rem; font-weight: 700; }
+
+    .achievement-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .achievement-pill {
+      position:absolute;
+      right: 0.9rem;
+      top: 0.8rem;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.18);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+    }
+
+    .members-grid {
+      display:grid;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 650px) {
+      .members-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    .member-card {
+      display:flex;
+      align-items:flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0.1rem;
+    }
+
+    .member-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent-gold), #b55b20);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: "Bangers", system-ui;
+      font-size: 1.2rem;
+      text-shadow: 0 2px 0 #000;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.6);
+      flex-shrink:0;
+    }
+
+    .member-name { font-weight: 600; font-size: 0.95rem; }
+    .member-role {
+      font-size: 0.8rem;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .member-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .schedule {
+      display:grid;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+    }
+
+    .schedule-row {
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .schedule-label { color: var(--text-muted); }
+    .schedule-value { font-weight:600; color: var(--accent-gold-soft); }
+
+    .contact-grid { display:grid; gap: 1rem; }
+
+    @media (min-width: 650px) {
+      .contact-grid {
+        grid-template-columns: 1.35fr 0.9fr;
+      }
+    }
+
+    .contact-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom:0.7rem;
+    }
+
+    .contact-field { margin-bottom: 0.65rem; font-size: 0.85rem; }
+
+    .contact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-value {
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .contact-small {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top:0.3rem;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 1rem auto 2.2rem;
+      padding: 0 1.2rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display:flex;
+      justify-content:space-between;
+      gap: 0.6rem;
+      flex-wrap:wrap;
+    }
+
+    /* RESPONSIVE NAV */
+
+    @media (max-width: 720px) {
+      .nav-menu { display:none; }
+      .hero-card,
+      .hero-logo-card { margin-top: 0.6rem; }
+      main { padding-top: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="nav-logo">
+          <img src="liktores-logo.png" alt="Logo Clan LIKTORES" />
+        </div>
+        <div>
+          <div class="nav-title">LIKTORES</div>
+          <div class="nav-badge">Clan Clash Royale · España</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#inicio" class="nav-link">Inicio</a>
+        <a href="#clan" class="nav-link">El clan</a>
+        <a href="#reglas" class="nav-link">Reglas</a>
+        <a href="#logros" class="nav-link">Logros</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="grid hero-layout">
+      <article class="hero-card">
+        <div class="hero-chip-row">
+          <span class="hero-chip">Puntos del clan · 95 574</span>
+          <span class="hero-chip hero-chip--blue">Ubicación: España</span>
+        </div>
+        <h1 class="hero-title">
+          Clan <span>LIKTORES</span>
+        </h1>
+        <p class="hero-subtitle">
+          Somos un <span class="hero-highlight">Clan de habla hispana</span> centrados en guerras.
+          Si no vas a atacar, no hace falta que entres. Si vienes a hacer tus ataques y dar guerra
+          de la buena, aquí tienes tu sitio.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#" class="btn btn-primary" target="_blank" rel="noopener">
+            Unirte al clan
+          </a>
+          <a href="#" class="btn btn-ghost" target="_blank" rel="noopener">
+            Discord del clan
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-dot"></span>
+            <span>Trofeos necesarios: <strong>7000</strong></span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-dot"></span>
+            <span>Donaciones semanales: <strong>5776+</strong></span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-dot"></span>
+            <span>Miembros: <strong>50 / 50</strong>, siempre activos.</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-logo-card">
+        <div class="hero-logo-glow"></div>
+        <div class="hero-logo-wrapper">
+          <img src="liktores-logo.png" alt="Escudo del clan LIKTORES" />
+          <div class="hero-logo-caption">
+            Escudo oficial del clan · Etiqueta #C88GUJ
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SOBRE EL CLAN / REGLAS -->
+    <section id="clan">
+      <h2 class="section-title">El clan</h2>
+      <p class="section-subtitle">
+        Liktóres es un clan abierto para jugadores serios con las guerras,
+        pero sin perder el buen rollo. No buscamos gente que entre un día y desaparezca:
+        queremos jugadores constantes que entiendan que la guerra se juega <strong>hasta el final</strong>.
+      </p>
+
+      <div class="grid" style="margin-top:1.3rem;">
+        <article class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">¿Qué buscamos?</h3>
+          <p style="font-size:0.9rem;">
+            Gente de habla hispana, con al menos <strong>7000 trofeos</strong>, que haga
+            sus ataques de guerra y respete a los compañeros. Nos da igual si eres veterano
+            o recién llegado al mundo competitivo: si eres activo, ya nos vale.
+          </p>
+          <div class="tag-row">
+            <span class="tag tag--gold">Guerras diarias</span>
+            <span class="tag">Buen ambiente</span>
+            <span class="tag">Donaciones constantes</span>
+            <span class="tag">Chat activo</span>
+          </div>
+        </article>
+
+        <article id="reglas" class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">Reglas básicas</h3>
+          <ul class="rules-list">
+            <li>
+              <span class="rules-badge">1</span>
+              <span>Respeto total en el chat. Nada de insultos, racismo ni tóxicos.</span>
+            </li>
+            <li>
+              <span class="rules-badge">2</span>
+              <span>Si entras a la guerra, <strong>haz todos tus ataques</strong>. Si no puedes, avisa.</span>
+            </li>
+            <li>
+              <span class="rules-badge">3</span>
+              <span>Donar cartas siempre que puedas. Hoy donas tú, mañana te donan a ti.</span>
+            </li>
+            <li>
+              <span class="rules-badge">4</span>
+              <span>Inactividad varios días sin avisar = posibilidad de expulsión.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- LOGROS / MIEMBROS / HORARIOS -->
+    <section id="logros">
+      <h2 class="section-title">Logros &amp; estadísticas</h2>
+      <p class="section-subtitle">
+        Algunos datos del clan para que veas que LIKTORES está muy vivo.
+        Actualiza los números cuando subáis más puntos o donaciones.
+      </p>
+
+      <div class="grid" style="margin-top:1.4rem;">
+        <!-- Estadísticas -->
+        <article class="card">
+          <div class="achievement-grid">
+            <div class="achievement">
+              <div class="achievement-title">Puntos del clan</div>
+              <div class="achievement-value">95 574</div>
+              <div class="achievement-note">
+                Puntuación actual del clan en Clash Royale.
+              </div>
+              <span class="achievement-pill">Top activo</span>
+            </div>
+            <div class="achievement">
+              <div class="achievement-title">Miembros activos</div>
+              <div class="achievement-value">50 / 50</div>
+              <div class="achievement-note">
+                Clan completo, siempre en movimiento.
+              </div>
+              <span class="achievement-pill">Full</span>
+            </div>
+            <div class="achievement">
+              <div class="achievement-title">Donaciones semanales</div>
+              <div class="achievement-value">5 776</div>
+              <div class="achievement-note">
+                Donaciones mínimas por semana, y subiendo.
+              </div>
+              <span class="achievement-pill">Solidarios</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Miembros destacados -->
+        <article class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Miembros destacados</h3>
+          <div class="members-grid">
+            <!-- LÍDER -->
+            <div class="member-card">
+              <div class="member-avatar">E</div>
+              <div>
+                <div class="member-name">Elchacals</div>
+                <div class="member-role">Líder</div>
+                <div class="member-desc">
+                  Capitán del barco. Marca el ritmo en guerras y mantiene el clan organizado.
+                </div>
+              </div>
+            </div>
+
+            <!-- COLÍDERES -->
+            <div class="member-card">
+              <div class="member-avatar">D</div>
+              <div>
+                <div class="member-name">DeathDoom</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Siempre arriba en copas y guerras. Referente para los que quieren subir.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">U</div>
+              <div>
+                <div class="member-name">duende</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Apoya a los nuevos, revisa ataques y ayuda a mejorar mazos.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">B</div>
+              <div>
+                <div class="member-name">The BOSS</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Puro tryhard en guerras. Si hay que apretar, él está en primera línea.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">L</div>
+              <div>
+                <div class="member-name">luig i</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Siempre activo y ayudando a que nadie se deje ataques sin hacer.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">L</div>
+              <div>
+                <div class="member-name">LordBest</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Mañoso con los mazos y clave en la organización del clan.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">C</div>
+              <div>
+                <div class="member-name">Chacul</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Siempre pendiente de guerras y donaciones. Mano derecha del líder.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">P</div>
+              <div>
+                <div class="member-name">Pedro el Grande</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Guerras, organización y buen humor a partes iguales. Un clásico del clan.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">A</div>
+              <div>
+                <div class="member-name">Athan</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Muy presente en guerra y en donaciones. Ejemplo de constancia.
+                </div>
+              </div>
+            </div>
+
+            <!-- DESTACADOS ESPECIALES -->
+            <div class="member-card">
+              <div class="member-avatar">L</div>
+              <div>
+                <div class="member-name">Lider</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  Encargado de los ascensos. Revisa quién se ha ganado ser veterano
+                  y se asegura de que cada rango esté bien merecido.
+                </div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">C</div>
+              <div>
+                <div class="member-name">Cruela de Vil</div>
+                <div class="member-role">Colíder</div>
+                <div class="member-desc">
+                  La más simpática del clan y de las más activas en el chat. Siempre anima,
+                  mantiene el buen ambiente y, cuando toca guerra, también cumple.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tag-row" style="margin-top:0.8rem;">
+            <span class="tag">Líder y colíderes siempre activos</span>
+            <span class="tag">La columna vertebral de LIKTORES</span>
+          </div>
+        </article>
+
+        <!-- Actividad -->
+        <article class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Actividad y guerras</h3>
+          <div class="schedule">
+            <div class="schedule-row">
+              <div class="schedule-label">Guerras de clanes</div>
+              <div class="schedule-value">Todos los días · Ataques obligatorios</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-label">Horario fuerte</div>
+              <div class="schedule-value">20:00 - 00:00 (hora España)</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-label">Estilo de juego</div>
+              <div class="schedule-value">Competitivo, pero con buen rollo</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2 class="section-title">Únete a LIKTORES</h2>
+      <p class="section-subtitle">
+        Si te gusta jugar guerras en serio, pero sin comerte dramas, este es tu clan.
+        Aquí tienes los datos para buscarnos y entrar.
+      </p>
+
+      <div class="contact-grid">
+        <article class="card">
+          <p class="contact-note">
+            Entra en Clash Royale, busca el clan por su etiqueta o copia el enlace de invitación.
+            Si está lleno, espera a que haya hueco o habla con un colíder.
+          </p>
+
+          <div class="contact-field">
+            <div class="contact-label">Etiqueta del clan</div>
+            <div class="contact-value">#C88GUJ</div>
+            <div class="contact-small">
+              Copia este código y pégalo en el buscador de clanes de Clash Royale.
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <div class="contact-label">Trofeos mínimos</div>
+            <div class="contact-value">7000 trofeos</div>
+            <div class="contact-small">
+              Si estás cerca, puedes intentarlo igual y comentar con los colíderes.
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <div class="contact-label">Enlace directo</div>
+            <div class="contact-value">
+              Pega aquí tu enlace de invitación desde el juego.
+            </div>
+            <div class="contact-small">
+              Desde Clash Royale &gt; Clan &gt; Invitar, copia el enlace y sustituye este texto.
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 style="font-size:1.02rem; margin-bottom:0.4rem;">Normas para entrar</h3>
+          <ul class="rules-list">
+            <li>
+              <span class="rules-badge">★</span>
+              <span>Ser activo y respetuoso. Aquí venimos a jugar y disfrutar.</span>
+            </li>
+            <li>
+              <span class="rules-badge">★</span>
+              <span>No pidas rango el primer día. El rango se gana con tiempo y compromiso.</span>
+            </li>
+            <li>
+              <span class="rules-badge">★</span>
+              <span>Si no vas a atacar en guerra, mejor no entres… o avisa antes.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Clan LIKTORES · Página no oficial de Clash Royale.</span>
+    <span>Hecha por y para los liktores 💥</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
